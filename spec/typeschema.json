@@ -9,7 +9,7 @@
       "properties": {
         "asyncapi": {
           "type": "string",
-          "const": "2.6.0"
+          "default": "2.6.0"
         },
         "info": {
           "$ref": "openapi:Info"

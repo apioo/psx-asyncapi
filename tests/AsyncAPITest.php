@@ -83,7 +83,6 @@ class AsyncAPITest extends TestCase
         $components->setSchemas($schemas);
 
         $asyncAPI = new AsyncAPI();
-        $asyncAPI->setAsyncapi('2.6.0');
         $asyncAPI->setInfo($info);
         $asyncAPI->setChannels($channels);
         $asyncAPI->setComponents($components);

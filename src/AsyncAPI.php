@@ -9,7 +9,7 @@ use PSX\Schema\Attribute\Description;
 #[Description('This is the root document object for the API specification. It combines resource listing and API declaration together into one document.')]
 class AsyncAPI implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
-    protected ?string $asyncapi = null;
+    protected ?string $asyncapi = '2.6.0';
     protected ?\PSX\OpenAPI\Info $info = null;
     /**
      * @var array<\PSX\OpenAPI\Server>|null
