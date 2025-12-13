@@ -1,6 +1,6 @@
 {
   "$import": {
-    "openapi": "file:////vendor/psx/openapi/typeschema.json"
+    "openapi": "https://raw.githubusercontent.com/apioo/psx-openapi/main/spec/typeschema.json"
   },
   "definitions": {
     "AsyncAPI": {

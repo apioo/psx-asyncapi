@@ -22,106 +22,109 @@ class Message implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?array $tags = null;
     protected ?\PSX\OpenAPI\ExternalDocs $externalDocs = null;
     protected ?MessageBindings $bindings = null;
-    public function setHeaders(mixed $headers) : void
+    public function setHeaders(mixed $headers): void
     {
         $this->headers = $headers;
     }
-    public function getHeaders() : mixed
+    public function getHeaders(): mixed
     {
         return $this->headers;
     }
-    public function setPayload(mixed $payload) : void
+    public function setPayload(mixed $payload): void
     {
         $this->payload = $payload;
     }
-    public function getPayload() : mixed
+    public function getPayload(): mixed
     {
         return $this->payload;
     }
-    public function setCorrelationId(?string $correlationId) : void
+    public function setCorrelationId(?string $correlationId): void
     {
         $this->correlationId = $correlationId;
     }
-    public function getCorrelationId() : ?string
+    public function getCorrelationId(): ?string
     {
         return $this->correlationId;
     }
-    public function setSchemaFormat(?string $schemaFormat) : void
+    public function setSchemaFormat(?string $schemaFormat): void
     {
         $this->schemaFormat = $schemaFormat;
     }
-    public function getSchemaFormat() : ?string
+    public function getSchemaFormat(): ?string
     {
         return $this->schemaFormat;
     }
-    public function setContentType(?string $contentType) : void
+    public function setContentType(?string $contentType): void
     {
         $this->contentType = $contentType;
     }
-    public function getContentType() : ?string
+    public function getContentType(): ?string
     {
         return $this->contentType;
     }
-    public function setName(?string $name) : void
+    public function setName(?string $name): void
     {
         $this->name = $name;
     }
-    public function getName() : ?string
+    public function getName(): ?string
     {
         return $this->name;
     }
-    public function setTitle(?string $title) : void
+    public function setTitle(?string $title): void
     {
         $this->title = $title;
     }
-    public function getTitle() : ?string
+    public function getTitle(): ?string
     {
         return $this->title;
     }
-    public function setSummary(?string $summary) : void
+    public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
-    public function getSummary() : ?string
+    public function getSummary(): ?string
     {
         return $this->summary;
     }
-    public function setDescription(?string $description) : void
+    public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
-    public function getDescription() : ?string
+    public function getDescription(): ?string
     {
         return $this->description;
     }
     /**
      * @param array<\PSX\OpenAPI\Tag>|null $tags
      */
-    public function setTags(?array $tags) : void
+    public function setTags(?array $tags): void
     {
         $this->tags = $tags;
     }
-    public function getTags() : ?array
+    /**
+     * @return array<\PSX\OpenAPI\Tag>|null
+     */
+    public function getTags(): ?array
     {
         return $this->tags;
     }
-    public function setExternalDocs(?\PSX\OpenAPI\ExternalDocs $externalDocs) : void
+    public function setExternalDocs(?\PSX\OpenAPI\ExternalDocs $externalDocs): void
     {
         $this->externalDocs = $externalDocs;
     }
-    public function getExternalDocs() : ?\PSX\OpenAPI\ExternalDocs
+    public function getExternalDocs(): ?\PSX\OpenAPI\ExternalDocs
     {
         return $this->externalDocs;
     }
-    public function setBindings(?MessageBindings $bindings) : void
+    public function setBindings(?MessageBindings $bindings): void
     {
         $this->bindings = $bindings;
     }
-    public function getBindings() : ?MessageBindings
+    public function getBindings(): ?MessageBindings
     {
         return $this->bindings;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
@@ -139,7 +142,7 @@ class Message implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('bindings', $this->bindings);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }

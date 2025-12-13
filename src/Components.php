@@ -11,23 +11,23 @@ class Components implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?Schemas $schemas = null;
     protected ?Messages $messages = null;
-    public function setSchemas(?Schemas $schemas) : void
+    public function setSchemas(?Schemas $schemas): void
     {
         $this->schemas = $schemas;
     }
-    public function getSchemas() : ?Schemas
+    public function getSchemas(): ?Schemas
     {
         return $this->schemas;
     }
-    public function setMessages(?Messages $messages) : void
+    public function setMessages(?Messages $messages): void
     {
         $this->messages = $messages;
     }
-    public function getMessages() : ?Messages
+    public function getMessages(): ?Messages
     {
         return $this->messages;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
@@ -35,7 +35,7 @@ class Components implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('messages', $this->messages);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }

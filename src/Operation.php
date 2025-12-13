@@ -17,66 +17,69 @@ class Operation implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?\PSX\OpenAPI\ExternalDocs $externalDocs = null;
     protected ?OperationBindings $bindings = null;
     protected ?Message $message = null;
-    public function setOperationId(?string $operationId) : void
+    public function setOperationId(?string $operationId): void
     {
         $this->operationId = $operationId;
     }
-    public function getOperationId() : ?string
+    public function getOperationId(): ?string
     {
         return $this->operationId;
     }
-    public function setSummary(?string $summary) : void
+    public function setSummary(?string $summary): void
     {
         $this->summary = $summary;
     }
-    public function getSummary() : ?string
+    public function getSummary(): ?string
     {
         return $this->summary;
     }
-    public function setDescription(?string $description) : void
+    public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
-    public function getDescription() : ?string
+    public function getDescription(): ?string
     {
         return $this->description;
     }
     /**
      * @param array<\PSX\OpenAPI\Tag>|null $tags
      */
-    public function setTags(?array $tags) : void
+    public function setTags(?array $tags): void
     {
         $this->tags = $tags;
     }
-    public function getTags() : ?array
+    /**
+     * @return array<\PSX\OpenAPI\Tag>|null
+     */
+    public function getTags(): ?array
     {
         return $this->tags;
     }
-    public function setExternalDocs(?\PSX\OpenAPI\ExternalDocs $externalDocs) : void
+    public function setExternalDocs(?\PSX\OpenAPI\ExternalDocs $externalDocs): void
     {
         $this->externalDocs = $externalDocs;
     }
-    public function getExternalDocs() : ?\PSX\OpenAPI\ExternalDocs
+    public function getExternalDocs(): ?\PSX\OpenAPI\ExternalDocs
     {
         return $this->externalDocs;
     }
-    public function setBindings(?OperationBindings $bindings) : void
+    public function setBindings(?OperationBindings $bindings): void
     {
         $this->bindings = $bindings;
     }
-    public function getBindings() : ?OperationBindings
+    public function getBindings(): ?OperationBindings
     {
         return $this->bindings;
     }
-    public function setMessage(?Message $message) : void
+    public function setMessage(?Message $message): void
     {
         $this->message = $message;
     }
-    public function getMessage() : ?Message
+    public function getMessage(): ?Message
     {
         return $this->message;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
@@ -89,7 +92,7 @@ class Operation implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('message', $this->message);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }

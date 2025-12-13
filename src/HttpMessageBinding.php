@@ -9,23 +9,23 @@ class HttpMessageBinding implements \JsonSerializable, \PSX\Record\RecordableInt
 {
     protected mixed $headers = null;
     protected ?string $bindingVersion = null;
-    public function setHeaders(mixed $headers) : void
+    public function setHeaders(mixed $headers): void
     {
         $this->headers = $headers;
     }
-    public function getHeaders() : mixed
+    public function getHeaders(): mixed
     {
         return $this->headers;
     }
-    public function setBindingVersion(?string $bindingVersion) : void
+    public function setBindingVersion(?string $bindingVersion): void
     {
         $this->bindingVersion = $bindingVersion;
     }
-    public function getBindingVersion() : ?string
+    public function getBindingVersion(): ?string
     {
         return $this->bindingVersion;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
@@ -33,7 +33,7 @@ class HttpMessageBinding implements \JsonSerializable, \PSX\Record\RecordableInt
         $record->put('bindingVersion', $this->bindingVersion);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }

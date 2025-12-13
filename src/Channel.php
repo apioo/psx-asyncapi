@@ -11,39 +11,39 @@ class Channel implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?Operation $subscribe = null;
     protected ?Operation $publish = null;
     protected ?\PSX\OpenAPI\Parameters $parameters = null;
-    public function setDescription(?string $description) : void
+    public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
-    public function getDescription() : ?string
+    public function getDescription(): ?string
     {
         return $this->description;
     }
-    public function setSubscribe(?Operation $subscribe) : void
+    public function setSubscribe(?Operation $subscribe): void
     {
         $this->subscribe = $subscribe;
     }
-    public function getSubscribe() : ?Operation
+    public function getSubscribe(): ?Operation
     {
         return $this->subscribe;
     }
-    public function setPublish(?Operation $publish) : void
+    public function setPublish(?Operation $publish): void
     {
         $this->publish = $publish;
     }
-    public function getPublish() : ?Operation
+    public function getPublish(): ?Operation
     {
         return $this->publish;
     }
-    public function setParameters(?\PSX\OpenAPI\Parameters $parameters) : void
+    public function setParameters(?\PSX\OpenAPI\Parameters $parameters): void
     {
         $this->parameters = $parameters;
     }
-    public function getParameters() : ?\PSX\OpenAPI\Parameters
+    public function getParameters(): ?\PSX\OpenAPI\Parameters
     {
         return $this->parameters;
     }
-    public function toRecord() : \PSX\Record\RecordInterface
+    public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
@@ -53,7 +53,7 @@ class Channel implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('parameters', $this->parameters);
         return $record;
     }
-    public function jsonSerialize() : object
+    public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
     }
