@@ -42,7 +42,7 @@ use PSX\Record\Record;
  */
 class AsyncAPITest extends TestCase
 {
-    public function testModel()
+    public function testModel(): void
     {
         $info = new Info();
         $info->setTitle('Account Service');
@@ -87,9 +87,9 @@ class AsyncAPITest extends TestCase
         $asyncAPI->setChannels($channels);
         $asyncAPI->setComponents($components);
 
-        $actual = json_encode($asyncAPI, JSON_PRETTY_PRINT);
-        $expect = file_get_contents(__DIR__ . '/resources/asyncapi.json');
+        $actual = json_encode($asyncAPI, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+        $expect = __DIR__ . '/resources/asyncapi.json';
 
-        $this->assertJsonStringEqualsJsonString($expect, $actual, $actual);
+        $this->assertJsonStringEqualsJsonFile($expect, $actual, $actual);
     }
 }
