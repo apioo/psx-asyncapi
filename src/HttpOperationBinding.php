@@ -4,45 +4,56 @@ declare(strict_types = 1);
 
 namespace PSX\AsyncAPI;
 
-
 class HttpOperationBinding implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     protected ?string $type = null;
     protected ?string $method = null;
     protected mixed $query = null;
     protected ?string $bindingVersion = null;
+
     public function setType(?string $type): void
     {
         $this->type = $type;
     }
+
     public function getType(): ?string
     {
         return $this->type;
     }
+
     public function setMethod(?string $method): void
     {
         $this->method = $method;
     }
+
     public function getMethod(): ?string
     {
         return $this->method;
     }
+
     public function setQuery(mixed $query): void
     {
         $this->query = $query;
     }
+
     public function getQuery(): mixed
     {
         return $this->query;
     }
+
     public function setBindingVersion(?string $bindingVersion): void
     {
         $this->bindingVersion = $bindingVersion;
     }
+
     public function getBindingVersion(): ?string
     {
         return $this->bindingVersion;
     }
+
+    /**
+     * @return \PSX\Record\RecordInterface<mixed>
+     */
     public function toRecord(): \PSX\Record\RecordInterface
     {
         /** @var \PSX\Record\Record<mixed> $record */
@@ -53,6 +64,7 @@ class HttpOperationBinding implements \JsonSerializable, \PSX\Record\RecordableI
         $record->put('bindingVersion', $this->bindingVersion);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
